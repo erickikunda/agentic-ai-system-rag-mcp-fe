@@ -3,7 +3,14 @@ import { runAgent } from '../api/agent'
 import type { AgentRun } from '../types'
 import { Badge, statusVariant } from '../components/Badge'
 import { ErrorBanner } from '../components/ErrorBanner'
+import { ExampleChips } from '../components/ExampleChips'
 import { Spinner } from '../components/Spinner'
+
+const EXAMPLES = [
+  { label: 'What is embedding drift?', value: 'What is embedding drift?' },
+  { label: 'Compare sources', value: 'Compare RAG failure modes versus agentic workflows.' },
+  { label: 'Reading plan', value: 'Build a reading plan for MCP integration.' },
+]
 
 export function AgentPage() {
   const [task, setTask] = useState('')
@@ -43,6 +50,7 @@ export function AgentPage() {
           value={task}
           onChange={(e) => setTask(e.target.value)}
         />
+        <ExampleChips chips={EXAMPLES} onSelect={setTask} />
         <div className="flex justify-end">
           <button
             type="submit"

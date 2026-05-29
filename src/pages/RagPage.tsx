@@ -3,7 +3,14 @@ import { queryRag } from '../api/rag'
 import type { RagAnswer } from '../types'
 import { CitationList } from '../components/CitationList'
 import { ErrorBanner } from '../components/ErrorBanner'
+import { ExampleChips } from '../components/ExampleChips'
 import { Spinner } from '../components/Spinner'
+
+const EXAMPLES = [
+  { label: 'What is embedding drift?', value: 'What is embedding drift?' },
+  { label: 'Chunk overlap trade-offs', value: 'What are the trade-offs of chunk overlap in document ingestion?' },
+  { label: 'Compare retrieval strategies', value: 'Compare similarity search versus hybrid retrieval for technical queries.' },
+]
 
 export function RagPage() {
   const [question, setQuestion] = useState('')
@@ -45,6 +52,7 @@ export function RagPage() {
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
         />
+        <ExampleChips chips={EXAMPLES} onSelect={setQuestion} />
         <div className="flex flex-wrap items-center gap-4">
           <label className="flex items-center gap-2 text-sm text-gray-700">
             Strategy

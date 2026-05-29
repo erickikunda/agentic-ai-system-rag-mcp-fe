@@ -3,12 +3,40 @@ import { callMcpTool } from '../api/mcp'
 import type { McpResult } from '../types'
 import { JsonPanel } from '../components/JsonPanel'
 import { ErrorBanner } from '../components/ErrorBanner'
+import { ExampleChips } from '../components/ExampleChips'
 import { Spinner } from '../components/Spinner'
 
 const TOOLS = [
-  { id: 'normalize_claim', label: 'Normalize Claim', placeholder: 'Embedding drift hurts retrieval quality' },
-  { id: 'lookup_venue_metadata', label: 'Venue Lookup', placeholder: 'arXiv' },
-  { id: 'build_reading_plan', label: 'Reading Plan', placeholder: 'MCP integration and agent tool design' },
+  {
+    id: 'normalize_claim',
+    label: 'Normalize Claim',
+    placeholder: 'Embedding drift hurts retrieval quality',
+    examples: [
+      { label: 'Embedding drift', value: 'Embedding drift hurts retrieval quality' },
+      { label: 'Chunk overlap', value: 'High chunk overlap improves context but increases cost' },
+      { label: 'HyDE retrieval', value: 'HyDE can introduce retrieval drift when the hypothetical answer diverges' },
+    ],
+  },
+  {
+    id: 'lookup_venue_metadata',
+    label: 'Venue Lookup',
+    placeholder: 'arXiv',
+    examples: [
+      { label: 'arXiv', value: 'arXiv' },
+      { label: 'NeurIPS', value: 'NeurIPS' },
+      { label: 'Internal RFC', value: 'Internal RFC' },
+    ],
+  },
+  {
+    id: 'build_reading_plan',
+    label: 'Reading Plan',
+    placeholder: 'MCP integration and agent tool design',
+    examples: [
+      { label: 'MCP integration', value: 'MCP integration and agent tool design' },
+      { label: 'RAG failure modes', value: 'RAG failure modes and mitigation strategies' },
+      { label: 'LangGraph workflows', value: 'LangGraph stateful multi-agent orchestration' },
+    ],
+  },
 ]
 
 export function McpPage() {
@@ -62,6 +90,7 @@ export function McpPage() {
             value={value}
             onChange={(e) => setValue(e.target.value)}
           />
+          <ExampleChips chips={tool.examples} onSelect={setValue} />
           <div className="flex justify-end">
             <button
               type="submit"

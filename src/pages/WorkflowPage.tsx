@@ -4,7 +4,14 @@ import type { WorkflowResult } from '../types'
 import { AuditLog } from '../components/AuditLog'
 import { Badge } from '../components/Badge'
 import { ErrorBanner } from '../components/ErrorBanner'
+import { ExampleChips } from '../components/ExampleChips'
 import { Spinner } from '../components/Spinner'
+
+const EXAMPLES = [
+  { label: 'What is embedding drift?', value: 'What is embedding drift?' },
+  { label: 'Trigger human review', value: 'Guarantee this answer is always correct and will never fail.' },
+  { label: 'Unbounded loop risks', value: 'What are the risks of unbounded agent retry loops?' },
+]
 
 export function WorkflowPage() {
   const [task, setTask] = useState('')
@@ -55,6 +62,7 @@ export function WorkflowPage() {
           value={task}
           onChange={(e) => setTask(e.target.value)}
         />
+        <ExampleChips chips={EXAMPLES} onSelect={setTask} />
         <div className="flex justify-end">
           <button
             type="submit"
@@ -71,7 +79,6 @@ export function WorkflowPage() {
 
       {result && (
         <div className="space-y-4">
-          {/* Human review panel */}
           {result.interrupted && (
             <div className="rounded-xl border border-yellow-300 bg-yellow-50 p-5 space-y-4">
               <div className="flex items-center gap-2">
@@ -92,32 +99,22 @@ export function WorkflowPage() {
                 </div>
               )}
               <div className="flex gap-2">
-                <button
-                  onClick={() => handleReview('approved')}
-                  disabled={loading}
-                  className="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700 disabled:opacity-50"
-                >
+                <button onClick={() => handleReview('approved')} disabled={loading}
+                  className="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700 disabled:opacity-50">
                   Approve
                 </button>
-                <button
-                  onClick={() => handleReview('revise')}
-                  disabled={loading}
-                  className="rounded-lg bg-yellow-600 px-4 py-2 text-sm font-medium text-white hover:bg-yellow-700 disabled:opacity-50"
-                >
+                <button onClick={() => handleReview('revise')} disabled={loading}
+                  className="rounded-lg bg-yellow-600 px-4 py-2 text-sm font-medium text-white hover:bg-yellow-700 disabled:opacity-50">
                   Revise
                 </button>
-                <button
-                  onClick={() => handleReview('rejected')}
-                  disabled={loading}
-                  className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50"
-                >
+                <button onClick={() => handleReview('rejected')} disabled={loading}
+                  className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50">
                   Reject
                 </button>
               </div>
             </div>
           )}
 
-          {/* Final answer */}
           {result.final_answer && (
             <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
               <p className="text-xs font-medium text-gray-500 mb-2">Final Answer</p>

@@ -3,7 +3,14 @@ import { getMemory } from '../api/memory'
 import type { MemorySnapshot } from '../types'
 import { Badge } from '../components/Badge'
 import { ErrorBanner } from '../components/ErrorBanner'
+import { ExampleChips } from '../components/ExampleChips'
 import { Spinner } from '../components/Spinner'
+
+const EXAMPLES = [
+  { label: 'Embedding drift', value: 'embedding drift preferences' },
+  { label: 'Retrieval quality', value: 'RAG retrieval quality and chunking' },
+  { label: 'LangGraph memory', value: 'LangGraph checkpointing and memory' },
+]
 
 export function MemoryPage() {
   const [query, setQuery] = useState('')
@@ -41,6 +48,7 @@ export function MemoryPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
+        <ExampleChips chips={EXAMPLES} onSelect={setQuery} />
         <div className="flex items-center gap-4">
           <label className="flex items-center gap-2 text-sm text-gray-700">
             User ID
