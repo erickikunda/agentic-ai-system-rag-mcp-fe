@@ -81,6 +81,16 @@ export interface McpResult {
   provider: string
 }
 
+// ── Ingestion ─────────────────────────────────────────────────────────────────
+
+export interface IngestResult {
+  documents_loaded: number
+  nodes_created: number
+  vector_store: string
+  dry_run: boolean
+  filenames: string[]
+}
+
 // ── Evaluation ────────────────────────────────────────────────────────────────
 
 export interface EvalScore {

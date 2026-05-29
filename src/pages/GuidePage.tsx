@@ -226,6 +226,42 @@ export function GuidePage() {
         </div>
       </Section>
 
+      {/* Upload */}
+      <Section icon="📤" title="Upload Documents" page="Upload Docs page">
+        <p className="text-sm text-gray-700">
+          Adds new source documents to the research corpus by running the full LlamaIndex
+          ingestion pipeline: file parsing → chunking → embedding (via Ollama) →
+          PGVector write. Requires Ollama and Postgres to be reachable.
+        </p>
+
+        <div>
+          <p className="text-sm font-semibold text-gray-700">Supported formats</p>
+          <OptionsTable rows={[
+            { option: '.md', description: 'Markdown — best for research notes and RFC-style documents.' },
+            { option: '.txt', description: 'Plain text — any prose document without special formatting.' },
+            { option: '.pdf', description: 'PDF — papers and reports. Text is extracted by LlamaIndex.' },
+          ]} />
+        </div>
+
+        <div>
+          <p className="text-sm font-semibold text-gray-700">Dry run mode</p>
+          <p className="mt-1 text-sm text-gray-700">
+            Check <strong>Dry run</strong> to parse documents into chunks and see counts without
+            writing embeddings or touching PGVector. Use this to verify a file is readable and
+            chunks as expected before committing to the index.
+          </p>
+        </div>
+
+        <div>
+          <p className="text-sm font-semibold text-gray-700">After uploading</p>
+          <ul className="mt-1 space-y-1 text-sm text-gray-700 list-disc list-inside">
+            <li>Switch to <strong>RAG Query</strong>, enable <em>Use vector store</em>, and ask a question about the new document.</li>
+            <li>New chunks are immediately available — no server restart needed.</li>
+            <li>The embedding model is set by <code className="text-xs bg-gray-100 px-1 rounded">GENAI_LAB_EMBEDDING_MODEL</code> (default: <code className="text-xs bg-gray-100 px-1 rounded">nomic-embed-text</code>). Mixing embedding models in the same PGVector table degrades retrieval quality.</li>
+          </ul>
+        </div>
+      </Section>
+
       {/* Evaluate */}
       <Section icon="📊" title="RAG Evaluation" page="Evaluate page">
         <p className="text-sm text-gray-700">

@@ -6,8 +6,9 @@ import { MemoryPage } from './pages/MemoryPage'
 import { McpPage } from './pages/McpPage'
 import { EvaluatePage } from './pages/EvaluatePage'
 import { GuidePage } from './pages/GuidePage'
+import { UploadPage } from './pages/UploadPage'
 
-type Page = 'rag' | 'agent' | 'workflow' | 'memory' | 'mcp' | 'evaluate' | 'guide'
+type Page = 'rag' | 'agent' | 'workflow' | 'memory' | 'mcp' | 'evaluate' | 'upload' | 'guide'
 
 const NAV: { id: Page; label: string; icon: string; dividerBefore?: boolean }[] = [
   { id: 'rag', label: 'RAG Query', icon: '🔍' },
@@ -16,7 +17,8 @@ const NAV: { id: Page; label: string; icon: string; dividerBefore?: boolean }[] 
   { id: 'memory', label: 'Memory', icon: '🧠' },
   { id: 'mcp', label: 'MCP Tools', icon: '🔧' },
   { id: 'evaluate', label: 'Evaluate', icon: '📊' },
-  { id: 'guide', label: 'User Guide', icon: '📖', dividerBefore: true },
+  { id: 'upload', label: 'Upload Docs', icon: '📤', dividerBefore: true },
+  { id: 'guide', label: 'User Guide', icon: '📖' },
 ]
 
 const PAGES: Record<Page, React.ReactNode> = {
@@ -26,6 +28,7 @@ const PAGES: Record<Page, React.ReactNode> = {
   memory: <MemoryPage />,
   mcp: <McpPage />,
   evaluate: <EvaluatePage />,
+  upload: <UploadPage />,
   guide: <GuidePage />,
 }
 
